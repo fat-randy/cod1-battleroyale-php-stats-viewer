@@ -1,8 +1,14 @@
 <?php
 // Setup:
 // Add the location of your stats.de here:
-
   $db_path = 'E:\DebianServer6\cod1\cod_stats\stats.db';
+// Max Winners to show:
+  $maxwinners = '10';
+// Max Round Fraggers to show:
+  $maxfraggers = '10';
+// Max Player Counter to show:
+  $maxplayercounter = '1'; 
+ 
 ?>
 
 
@@ -103,7 +109,7 @@
 
     <div class="stats-container">
         <div class="column">
-            <h2>Winners - Top 10</h2>
+            <h2>Winners - Top <?php echo"$maxwinners"; ?></h2>
             <?php
 						function colored($color)
 			{
@@ -133,7 +139,7 @@
 			}
             if (file_exists($db_path)) {
                 $db = new SQLite3($db_path);
-                $results = $db->query("SELECT * FROM match_winners ORDER BY wins DESC LIMIT 10");
+                $results = $db->query("SELECT * FROM match_winners ORDER BY wins DESC LIMIT $maxwinners");
                 
                 echo "<table>";
                 echo "<tr><th>Name</th><th>Wins</th><th>Kills</th><th>Lastseen</th></tr>";
@@ -155,11 +161,11 @@
             ?>
         </div>
         <div class="column">
-            <h2>Round Fraggers - Top 10</h2>
+            <h2>Round Fraggers - Top <?php echo "$maxfraggers";?></h2>
             <?php
             if (file_exists($db_path)) {
                 $db = new SQLite3($db_path);
-                $results = $db->query("SELECT * FROM player_best_kills ORDER BY best_kills DESC LIMIT 10");
+                $results = $db->query("SELECT * FROM player_best_kills ORDER BY best_kills DESC LIMIT $maxfraggers");
                 
                 echo "<table>";
                 echo "<tr><th>Name</th><th>Kills</th><th>Date</th></tr>";
@@ -181,11 +187,11 @@
         </div>
 
         <div class="column">
-            <h2>Server Player Counter - Top 5</h2>
+            <h2>Server Player Counter - Top <?php echo "$maxplayercounter";?></h2>
             <?php
             if (file_exists($db_path)) {
                 $db = new SQLite3($db_path);
-                $results = $db->query("SELECT * FROM player_counts ORDER BY count DESC LIMIT 5");
+                $results = $db->query("SELECT * FROM player_counts ORDER BY count DESC LIMIT $maxplayercounter");
                 
                 echo "<table>";
                 echo "<tr><th>Player</th><th>Date</th></tr>";
