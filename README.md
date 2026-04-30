@@ -4,4 +4,5 @@ of https://github.com/fat-randy/cod1-battleroyale
 via php.
 
 Screenshot:
-<img width="1324" height="562" alt="Screenshot" src="https://github.com/user-attachments/assets/eb89d230-e37c-4db5-83bf-63e29ad1cd1b" />
+<img width="1328" height="549" alt="Screenshot 2026-04-30 145000" src="https://github.com/user-attachments/assets/ba192ea0-7a17-4f8d-aa42-24a133f0cfb6" />
+
